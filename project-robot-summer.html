@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project: Robot Summer | Ian Soo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="eyebrow">Project Detail</p>
+      <h1>Robot Summer</h1>
+      <a class="back-link" href="index.html">&larr; Back to projects</a>
+    </div>
+  </header>
+
+  <main class="container project-page">
+    <article class="project-detail">
+      <p class="eyebrow">UBC ENPH Robot Summer: Mars Habitat Robots / 2026</p>
+      <h2>Step By Step</h2>
+      <section class="project-overview">
+        <h3>Overview</h3>
+        <p>
+          As part of UBC Engineering Physics Robot Summer, I worked on a robot, 'Step By Step' for a Mars habitat challenge. The project brought together custom circuit boards, power systems, embedded software, sensors, and motor control to support tasks such as navigation, object search, and habitat placement.
+        </p>
+      </section>
+<h2 id="user-content-custom-pcbs--hardware-design"><strong>Custom PCBs &amp; Hardware Design</strong></h2>
+<ul>
+<li><strong>PowerDist Board:</strong> Developed custom power distribution boards; troubleshot op-amp polarity, comparator pin flips in Altium, and switched startup behavior (toggle switches: up for 16V, down for others). Added series gate resistors, TVS diodes (<code>CUHZ20V,H3F</code> for 17.8V standoff, 20.6V clamp) to protect against spikes, and Zener diodes. Learned to scrape solder mask and apply solder for better +16V connections and SGND/GND star point connections.</li>
+<li><strong>MotorDriver Board:</strong> Found schematic errors leading to tombstones; fixed them and added Kapton tape for safety. Added 10-ohm gate series resistors to MOSFETs for noise control. Noted thin trace widths and calculated expected trace heating (~160°C).</li>
+<li><strong>ArmWrist Board:</strong> Compacted layout and added an I2C isolator for the ATTiny. Troubleshot through-hole soldering (avoiding excessive heat to prevent via breaking, using tiny surgery wire fixes) and swapped SCL/SDA wiring mistakes.</li>
+<li><strong>ArmEnd Board:</strong> Designed a metal detector loop with an 8.815MHz operating frequency to stay clear of nearby clocks. Added decoupling capacitors between coil ends and GND.</li>
+<li><strong>ChassisMain Board:</strong> Tuned header rows, added pull-down resistors on encoders, adjusted line-follower filter aggressiveness, and integrated the BMI270 xIMU with I2C pull-ups.</li>
+</ul>
+<h2 id="user-content-power-systems--distribution"><strong>Power Systems &amp; Distribution</strong></h2>
+<ul>
+<li><strong>Voltage Rails &amp; Requirements:</strong> Managed multiple voltage rails: 18V (H-bridge MOSFET gate inputs), 16V (battery direct for steppers), 12V (DC motors), 5VS (servos, ~12A–15A peak capacity), 5V (ESP32, Raspberry Pi), and 3.3V (sensors/logic).</li>
+<li><strong>Regulators &amp; Components:</strong> Used LM2596 modules, TPS54560, and custom switching regulators. Learned that parallel LM2596 modules require Schottky diodes because they fight each other trying to hold output voltages.</li>
+<li><strong>Startup Sequencing:</strong> Established strict startup protocols to prevent H-bridge/MOSFET failure—specifically powering on 12V <em>before</em> 18V to prevent shoot-through currents, and turning on 5VS after 5V.</li>
+</ul>
+<h2 id="user-content-microcontrollers--software-architecture"><strong>Microcontrollers &amp; Software Architecture</strong></h2>
+<ul>
+<li><strong>ESP32 &amp; Raspberry Pi:</strong> Configured ESP32 (pins 13/14 for UART RX/TX) and connected to Raspberry Pi via UART to serialize OpenCV outputs. Handled boot mode via the 'BOOT' button and utilized FreeRTOS (<code>vTaskDelay()</code> instead of <code>delay()</code>, thread-safe I2C) to manage concurrent task scheduling and control loops.</li>
+<li><strong>ATTiny45 Microcontrollers:</strong> Programmed ATTiny45 chips using an ESP32-S3-USB-OTG board via ArduinoISP and ATTinyCore (1MHz clock, no bootloader) to manage local servo PWM signals and ADC readings (limit switches, IR receivers, metal detectors) over I2C/UART.</li>
+</ul>
+<h2 id="user-content-motors--actuation"><strong>Motors &amp; Actuation</strong></h2>
+<ul>
+<li><strong>Steppers &amp; TMC2209 Drivers:</strong> Configured TMC2209 stepper motor drivers and NEMA 17 steppers using the <code>AccelStepper</code> library. Implemented microstepping (16x), speed ramping, and UART control. Tuned torque output relative to current limits (0.5A to 1A).</li>
+<li><strong>DC Motors &amp; H-Bridges:</strong> Built and troubleshot discrete H-bridge circuits with BJTs and MOSFETs. Managed 12V DC gearmotors (<code>GB37RG</code>) drawing 0.1A–0.15A no-load up to 1.2A stall current.</li>
+<li><strong>Servos &amp; Encoders:</strong> Configured <code>MG966R</code> servos (noting some 360-degree continuous rotation variants) requiring 5V PWM signals. Integrated dead-wheel encoders (<code>EN12-HN</code>, 12ppr, 48cpr) requiring external pull-down resistors for stable readings.</li>
+</ul>
+<h2 id="user-content-sensors--navigation"><strong>Sensors &amp; Navigation</strong></h2>
+<ul>
+<li><strong>Metal Detector:</strong> Implemented an <code>LDC1612DNTR</code> inductance-to-digital converter with an LC tank circuit (operating at 8.815MHz) to detect metal targets (e.g., aluminum foil on rocks).</li>
+<li><strong>ToF / LIDAR:</strong> Integrated <code>VL53L1X</code> / <code>TOF400C</code> distance sensors operating on I2C address 0x29 (or 0x52) with 3.3V LDO regulation.</li>
+<li><strong>IR Line Followers &amp; Beacons:</strong> Designed line-following circuits using IR LEDs and phototransistors with adjustable potentiometer setpoints, RC low-pass filters, and biquad active filters for 1kHz/10kHz beacon detection.</li>
+<li><strong>Positioning &amp; IMU:</strong> Migrated Calum's untuned positioning code and encoder/IMU integration into PlatformIO. Planned absolute position corrections using the metal detector, arm position, and robot heading when approaching the top of the ramp/tower area.</li>
+</ul>
+<h2 id="user-content-competition-tasks--integration"><strong>Competition Tasks &amp; Integration</strong></h2>
+<ul>
+<li><strong>Rock &amp; Teletubby Search:</strong> Implemented sequential search logic (<code>rocktt</code>). Added optimizations to skip search steps if found, skip moving to positions if both are found, and search for teletubbies during approach from higher up (with LED indication via ESP32).</li>
+<li><strong>Tower &amp; Habitat Placement:</strong> Planned hard-coded arm movements from the first tower piece to the tower pin, utilizing current sensing to verify placement and correct positioning. Applied similar current sensing logic for habitat pickup/placement.</li>
+<li><strong>RPi User Interface:</strong> Designed hardware buttons and indicator LEDs on the Raspberry Pi for startup sequences, retrying components (RPi, IMU/odometry, homing arm, restarting tasks), and displaying system status (Teletubby detected, RPi ready, UART OK, IMU calibrated, state/tasks via workbench I2C display).</li>
+</ul>
+
+      <div class="project-gallery">
+        <div class="placeholder-image">Project Image</div>
+      </div>
+
+      <!-- To embed an image, add a file to an assets folder and use:
+           <img src="assets/line-follower-robot.jpg" alt="Line-following robot prototype">
+           You can also add width, height, or a class for styling.
+      -->
+
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Curabitur tortor. Pellentesque nibh. Aenean quam. In scelerisque sem at dolor. Maecenas mattis. Sed convallis tristique sem.</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -259,6 +259,27 @@ section {
   font-size: clamp(2rem, 4vw, 3rem);
 }
 
+.project-detail h2:not(:first-of-type) {
+  font-size: clamp(1.33rem, 2.67vw, 2rem);
+}
+
+.project-overview {
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(69, 130, 41, 0.2);
+  border-radius: 12px;
+  background: #edf4e7;
+}
+
+.project-overview h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.project-overview p {
+  margin: 0;
+}
+
 .project-detail p {
   color: var(--muted);
 }
