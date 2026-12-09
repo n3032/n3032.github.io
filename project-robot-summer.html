@@ -22,7 +22,7 @@
       <section class="project-overview">
         <h3>Overview</h3>
         <p>
-          As part of UBC Engineering Physics Robot Summer, I worked on a robot, 'Step By Step' for a Mars-themed challenge. The project brought together custom circuit boards, power systems, embedded software, sensors, and motor control to support tasks such as navigation, object search, and precise object placement. You can find the competition rules <a href="https://docs.google.com/document/d/1fP58SIFFMIGuDbh3beonbXo2-FRVXUQjvKEvwTtP7Rk/">here</a>.
+          As part of UBC Engineering Physics Robot Summer, I worked on a robot, 'Step By Step', for a Mars-themed challenge. The competition demanded tasks such as navigation, object search, and object manipulation. I worked with three others on the robot and took charge of the electronics; I worked with PCBs, power systems, embedded software, sensors, and motor control. You can find more competition details <a href="https://docs.google.com/document/d/1fP58SIFFMIGuDbh3beonbXo2-FRVXUQjvKEvwTtP7Rk/">here</a>.
         </p>
         <p>
           I gained a lot of experience while working on this project, but it was quite rushed; many valuable lessons were learned regarding integration, documentation and task management. In the end, the robot didn't perform as well as we'd hoped, but it was still an incredible experience nonetheless.
@@ -56,21 +56,40 @@
 </ul>
 <h2 id="user-content-sensors--navigation"><strong>Sensors &amp; Navigation</strong></h2>
 <ul>
-<li><strong>Metal Detector:</strong> Implemented an <code>LDC1612DNTR</code> inductance-to-digital converter with an LC tank circuit (operating at 8.815MHz) to detect metal targets (e.g., aluminum foil in plastic rocks).</li>
+<li><strong>Metal Detector:</strong> Implemented an <code>LDC1612DNTR</code> inductance-to-digital converter with an LC tank circuit (operating at 8.815MHz) to detect metal targets (aluminum foil in plastic rocks, tower target location).</li>
 <li><strong>ToF / LIDAR:</strong> Integrated <code>VL53L1X</code> / <code>TOF400C</code> distance sensors operating on I2C address 0x29 (or 0x52) with 3.3V LDO regulation.</li>
-<li><strong>IR Line Followers &amp; Beacons:</strong> Designed line-following circuits using IR LEDs and phototransistors with adjustable potentiometer setpoints, RC low-pass filters, and biquad active filters for 1kHz/10kHz beacon detection.</li>
+<li><strong>IR Line Followers &amp; Beacons:</strong> Designed line-following circuits using IR LEDs and phototransistors with adjustable potentiometer setpoints, RC low-pass filters, and biquad active filters for 1kHz/10kHz IR beacon detection.</li>
 <li><strong>Positioning &amp; IMU:</strong> Implemented <code>BMI270</code> IMU for sensor fusion for positioning. Verified positioning and IMU behaviour, IMU calibration efficacy, and positioning precision. Planned absolute position corrections using the metal detector, arm position, and robot heading when approaching the top of the ramp/tower area.</li>
 </ul>
 <h2 id="user-content-competition-tasks--integration"><strong>Competition Tasks &amp; Integration</strong></h2>
 <ul>
-<li><strong>Harnessing:</strong> Managed harnesses, harness length, and current ratings. Documented harness requirements to prevent mix-ups. Manufactured harnesses, noted poor durability, reinforced with heat shrink to prevent harness failures.</li>
+<li><strong>Harnessing:</strong> Managed harnesses, harness length, and current ratings. Documented harness requirements to prevent mix-ups. Manufactured JST harnesses, noted poor durability, reinforced with heat shrink to prevent harness failures.</li>
 <li><strong>Rock &amp; Teletubby Search:</strong> Implemented sequential search logic. Added optimizations to skip search steps if found, skip moving to positions if both are found, and search for teletubbies during approach from higher up (with LED indication via ESP32).</li>
 <li><strong>Tower &amp; Habitat Placement:</strong> Planned hard-coded arm movements from the first tower piece to the tower pin, utilizing current sensing to verify placement and correct positioning. Applied similar current sensing logic for habitat pickup/placement.</li>
 <li><strong>RPi User Interface:</strong> Planned hardware buttons and indicator LEDs on the Raspberry Pi for startup sequences, retrying components (RPi, IMU/odometry, homing arm, restarting tasks), and displaying system status (Teletubby detected, RPi ready, UART OK, IMU calibrated, state/tasks via workbench I2C display).</li>
 </ul>
 
-      <div class="project-gallery">
-        <div class="placeholder-image">Project Image</div>
+      <div class="project-gallery-grid">
+        <figure class="project-gallery">
+          <div class="placeholder-image">Project Image 1</div>
+          <figcaption>Caption for project image 1</figcaption>
+        </figure>
+        <figure class="project-gallery">
+          <div class="placeholder-image">Project Image 2</div>
+          <figcaption>Caption for project image 2</figcaption>
+        </figure>
+        <figure class="project-gallery">
+          <div class="placeholder-image">Project Image 3</div>
+          <figcaption>Caption for project image 3</figcaption>
+        </figure>
+        <figure class="project-gallery">
+          <div class="placeholder-image">Project Image 4</div>
+          <figcaption>Caption for project image 4</figcaption>
+        </figure>
+        <figure class="project-gallery">
+          <div class="placeholder-image">Project Image 5</div>
+          <figcaption>Caption for project image 5</figcaption>
+        </figure>
       </div>
 
       <!-- To embed an image, add a file to an assets folder and use:
