@@ -38,6 +38,15 @@ header .container {
   align-items: center;
 }
 
+.project-header {
+  padding: 2.5rem 0 1rem;
+}
+
+.project-header h1 {
+  margin: 0.4rem 0;
+  font-size: 1.75rem;
+}
+
 .eyebrow {
   margin: 0 0 0.5rem;
   text-transform: uppercase;
@@ -105,6 +114,20 @@ section {
 .section-heading p {
   margin: 0.35rem 0 0;
   color: var(--muted);
+}
+
+.profile-layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.profile-content {
+  min-width: 0;
+}
+
+.profile-layout .project-gallery {
+  margin: 0;
 }
 
 .project-card,
@@ -250,7 +273,11 @@ section {
 
 .project-detail h2 {
   margin-top: 0;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.project-detail .project-meta {
+  margin-bottom: 0.5rem;
 }
 
 .project-detail h2:not(:first-of-type) {
@@ -293,6 +320,10 @@ section {
   cursor: zoom-in;
 }
 
+.project-gallery--static {
+  cursor: default;
+}
+
 .project-gallery .placeholder-image,
 .images .placeholder-image {
   height: 220px;
@@ -313,20 +344,41 @@ section {
   object-fit: contain;
 }
 
+.project-gallery--thumbnail img {
+  height: 220px;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+}
+
 .project-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(288px, 100%), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.25rem;
   margin: 2rem 0;
   align-items: start;
 }
 
 .project-gallery-grid .project-gallery {
+  flex: 1 1 288px;
+  min-width: 0;
   margin: 0;
+}
+
+.project-gallery-grid--single .project-gallery {
+  flex: 0 1 288px;
 }
 
 .project-gallery-grid .placeholder-image {
   height: 200px;
+}
+
+.project-gallery-grid .project-gallery img {
+  width: 100%;
+  height: 220px;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
 }
 
 .project-gallery-grid figcaption {
@@ -354,11 +406,25 @@ section {
 .image-lightbox img {
   display: block;
   width: auto;
-  max-width: 92vw;
+  max-width: 100%;
   max-height: 92vh;
   margin: auto;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   object-fit: contain;
+  cursor: zoom-in;
+}
+
+.image-lightbox.is-zoomed {
+  width: 92vw;
+  max-width: 92vw;
+  max-height: 92vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.image-lightbox.is-zoomed img {
+  max-width: none;
+  max-height: none;
   cursor: zoom-out;
 }
 
@@ -377,6 +443,19 @@ section {
 }
 
 @media (min-width: 720px) {
+  .profile-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(220px, 2fr);
+    grid-template-areas: "content image";
+  }
+
+  .profile-content {
+    grid-area: content;
+  }
+
+  .profile-layout .project-gallery {
+    grid-area: image;
+  }
+
   .project-card--image-right,
   .project-card--image-left {
     display: grid;

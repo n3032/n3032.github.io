@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <header class="project-header">
     <div class="container">
       <p class="eyebrow">Project Detail</p>
       <h1>Robot Summer</h1>
@@ -17,8 +17,24 @@
 
   <main class="container project-page">
     <article class="project-detail">
-      <p class="eyebrow">UBC ENPH Robot Summer: Mars Habitat Robots / MAY - AUGUST 2026</p>
+      <div class="project-meta">
+        <span>UBC ENPH Robot Summer: Mars Habitat Robots</span>
+        <span><em>May 2026 - Aug. 2026</em></span>
+      </div>
       <h2>Step By Step</h2>
+
+      <div class="project-gallery-grid">
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/IMG_2980.jpg" alt="Step By Step robot photo 1" loading="lazy">
+        </figure>
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/IMG_2982.jpg" alt="Step By Step robot photo 2" loading="lazy">
+        </figure>
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/IMG_2985.jpg" alt="Step By Step robot photo 3" loading="lazy">
+        </figure>
+      </div>
+
       <section class="project-overview">
         <h3>Overview</h3>
         <p>
@@ -30,8 +46,8 @@
       </section>
 <h2 id="user-content-custom-pcbs--hardware-design"><strong>Custom PCBs &amp; Hardware Design</strong></h2>
 <ul>
-<li>Performed schematic capture and layout for all boards in Altium. Managed BOMs, sourced components, tested, troubleshot, verified, and integrated all boards.</li>
-<li><strong>PowerDist Board:</strong> Developed custom power distribution board using TI WEBENCH providing five power supplies from 5V-18V and 1A-6A; troubleshot op-amp polarity, comparator pin flips in Altium, and switched startup behavior for easier use. Added series gate resistors, TVS diodes (<code>CUHZ20V,H3F</code> for 17.8V standoff, 20.6V clamp) to protect against spikes, and Zener diodes.</li>
+<li><strong>PCB Design:</strong> Performed schematic capture and layout for all boards in Altium. Managed BOMs, sourced components, tested, troubleshot, verified, and integrated all boards.</li>
+<li><strong>PowerDist Board:</strong> Developed custom power distribution board using TI WEBENCH providing five power supplies from 5V-18V and 1A-6A; troubleshot op-amp polarity, comparator pin flips in Altium, and switched startup behavior for easier use. Added series gate resistors, TVS diodes (<code>CUHZ20V,H3F</code> for 17.8V standoff, 20.6V clamp) to protect against spikes, and Zener diodes. Troubleshot schematic errors for switch behaviour.</li>
 <li><strong>MotorDriver Board:</strong> Developed custom DC motor driver H-bridge PCB with freewheeling/braking behaviour using NMOS transistors and BJTs. Troubleshot schematic errors; fixed them and added Kapton tape for safety. Added 10-ohm gate series resistors to MOSFETs for noise control. Evaluated thin vs. thick trace widths and calculated expected trace heating.</li>
 <li><strong>ArmWrist Board:</strong> Developed custom PCB for I2C interfacing with servo control and sensors. Compacted layout and harnessing requirements. Troubleshot through-hole soldering (avoiding excessive heat to prevent via breaking, using tiny surgery wire fixes) and swapped SCL/SDA wiring mistakes.</li>
 <li><strong>ArmEnd Board:</strong> Designed a metal detector loop with an 8.815MHz operating frequency to stay clear of nearby clocks. Added decoupling capacitors between coil ends and GND.</li>
@@ -69,35 +85,79 @@
 <li><strong>RPi User Interface:</strong> Planned hardware buttons and indicator LEDs on the Raspberry Pi for startup sequences, retrying components (RPi, IMU/odometry, homing arm, restarting tasks), and displaying system status (Teletubby detected, RPi ready, UART OK, IMU calibrated, state/tasks via workbench I2C display).</li>
 </ul>
 
+      <h2 id="user-content-pcb-schematics-pcbs--renders"><strong>PCB Schematics, PCBs &amp; Renders</strong></h2>
+
+      <h3>ArmWrist</h3>
       <div class="project-gallery-grid">
         <figure class="project-gallery">
-          <div class="placeholder-image">Project Image 1</div>
-          <figcaption>Caption for project image 1</figcaption>
+          <img src="assets/Robot%20Summer/ArmWrist.png" alt="ArmWrist servo and sensor interface schematic" loading="lazy">
+          <figcaption>ArmWrist Schematic</figcaption>
         </figure>
         <figure class="project-gallery">
-          <div class="placeholder-image">Project Image 2</div>
-          <figcaption>Caption for project image 2</figcaption>
+          <img src="assets/Robot%20Summer/ArmWrist PCB.png" alt="ArmWrist PCB layout" loading="lazy">
+          <figcaption>ArmWrist PCB</figcaption>
         </figure>
         <figure class="project-gallery">
-          <div class="placeholder-image">Project Image 3</div>
-          <figcaption>Caption for project image 3</figcaption>
-        </figure>
-        <figure class="project-gallery">
-          <div class="placeholder-image">Project Image 4</div>
-          <figcaption>Caption for project image 4</figcaption>
-        </figure>
-        <figure class="project-gallery">
-          <div class="placeholder-image">Project Image 5</div>
-          <figcaption>Caption for project image 5</figcaption>
+          <img src="assets/Robot%20Summer/ArmWrist PCB (rendered).png" alt="ArmWrist PCB 3D render" loading="lazy">
+          <figcaption>ArmWrist PCB Render</figcaption>
         </figure>
       </div>
 
-      <!-- To embed an image, add a file to an assets folder and use:
-           <img src="assets/line-follower-robot.jpg" alt="Line-following robot prototype">
-           You can also add width, height, or a class for styling.
-           Use class="images" instead of placing the image in a project-gallery
-           when the image should not open in the zoomable lightbox.
-      -->
+      <h3>ArmEnd</h3>
+      <div class="project-gallery-grid">
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/ArmEnd.png" alt="ArmEnd metal-detector loop schematic" loading="lazy">
+          <figcaption>ArmEnd Schematic</figcaption>
+        </figure>
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/ArmEnd PCB.png" alt="ArmEnd PCB layout" loading="lazy">
+          <figcaption>ArmEnd PCB</figcaption>
+        </figure>
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/ArmEnd PCB (rendered).png" alt="ArmEnd PCB 3D render" loading="lazy">
+          <figcaption>ArmEnd PCB Render</figcaption>
+        </figure>
+      </div>
+
+      <h3>ChassisMain</h3>
+      <div class="project-gallery-grid">
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/ChassisMain.png" alt="ChassisMain sensor and IMU schematic" loading="lazy">
+          <figcaption>ChassisMain Schematic</figcaption>
+        </figure>
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/ChassisMain PCB.png" alt="ChassisMain PCB layout" loading="lazy">
+          <figcaption>ChassisMain PCB</figcaption>
+        </figure>
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/ChassisMain PCB (rendered).png" alt="ChassisMain PCB 3D render" loading="lazy">
+          <figcaption>ChassisMain PCB Render</figcaption>
+        </figure>
+      </div>
+
+      <h3>PowerDist</h3>
+      <div class="project-gallery-grid">
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/PowerDist.png" alt="PowerDist power distribution schematic" loading="lazy">
+          <figcaption>PowerDist Schematic</figcaption>
+        </figure>
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/PowerDist PCB.png" alt="PowerDist PCB layout" loading="lazy">
+          <figcaption>PowerDist PCB</figcaption>
+        </figure>
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/PowerDist PCB (rendered).png" alt="PowerDist PCB 3D render" loading="lazy">
+          <figcaption>PowerDist PCB Render</figcaption>
+        </figure>
+      </div>
+
+      <h3>MotorDriver</h3>
+      <div class="project-gallery-grid project-gallery-grid--single">
+        <figure class="project-gallery">
+          <img src="assets/Robot%20Summer/MotorDriver.png" alt="MotorDriver H-bridge schematic" loading="lazy">
+          <figcaption>MotorDriver Schematic</figcaption>
+        </figure>
+      </div>
 
     </article>
   </main>

@@ -17,14 +17,16 @@
 
   <main class="container">
     <section id="projects">
-      <div class="section-heading">
-        <h2>Profile</h2>
-        <div class="project-gallery">
-          <div class="placeholder-image">Project Image</div>
+      <div class="section-heading profile-layout">
+        <div class="profile-content">
+          <h2>Profile</h2>
+          <p>I'm Ian, a third-year student studying Engineering Physics and Music at UBC. Welcome to my website!</p>
+          <p>This website is still under development; currently, it showcases some of the technical things I've been working on. It's been thrown together rather hastily... I'll be redesigning it in the near future.</p>
+          <p>Right now, I'm eager to gain experience through internships or co-ops related to mechanical engineering, electrical engineering, and/or research from May to August 2027. In particular, I would be ecstatic to work for a company that works in the space industry or the music technology industry. If you have an opportunity for me or are looking to connect, please don't hesitate to reach out!</p>
         </div>
-        <p>I'm Ian, a third-year student studying Engineering Physics and Music at UBC. Welcome to my website!</p>
-        <p>This website is still under development; currently, it showcases some of the technical things I've been working on. It's been thrown together rather hastily... I'll be redesigning it in the near future.</p>
-        <p>Career-wise, I'm interested in anything related to engineering, physics, or music. Right now, I'm eager to gain experience through internships or co-ops related to mechanical engineering, electrical engineering, and/or research from May to August 2027. In particular, I would be ecstatic to work for a company that works in the space industry or the music technology industry. If you have an opportunity for me or are looking to connect, please don't hesitate to reach out!</p>
+        <div class="project-gallery project-gallery--static">
+          <img src="assets/Profile.JPG" alt="Ian Soo" loading="lazy">
+        </div>
       </div>
 
       <div class="section-heading">
@@ -32,67 +34,251 @@
         <p>A collection of my explorations showcasing my technical skills.</p>
       </div>
 
+      <article class="project-card">
+        <div class="project-card-content">
+          <div class="project-meta">
+            <span>ELEC 401</span>
+            <span><em>Dec. 2026 - Ongoing</em></span>
+          </div>
+          <div class="project-title-row">
+            <h3>CMOS 45nm Operational Amplifier</h3>
+            <span class="project-status">In Progress</span>
+          </div>
+          <p>
+            I'm currently working on designing a two-stage fully differential operational amplifier with CMOS 45nm technology using Cadence Virtuoso. 
+          </p>
+          <div class="project-footer">
+            <!--<a class="project-link" href="project-cmos-45nm-opamp.html">More Info &rarr;</a>-->
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card-content">
+          <div class="project-meta">
+            <span>UBC ORBIT</span>
+            <span><em>Sept. 2026 - Present</em></span>
+          </div>
+          <div class="project-title-row">
+            <h3>437MHz Half-Wave Dipole Antenna Testing and Simulation</h3>
+            <span class="project-status">In Progress</span>
+          </div>
+          <p>
+            As the ALEASAT team is currently redesigning the antenna deployment system, I am working to simulate antenna geometries to optimise for omnidirectionality and gain while staying within mechanical constraints using Ansys HFSS. This will lead to testing in an anechoic chamber to verify antenna performance, paving the way for over-the-air testing in 2027.
+          </p>
+          <div class="project-footer">
+            <!--<a class="project-link" href="project-437mhz-dipole-antenna.html">More Info &rarr;</a>-->
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card-content">
+          <div class="project-meta">
+            <span>UBC Astronomy Club</span>
+            <span><em>Sept. 2026 - Present</em></span>
+          </div>
+          <div class="project-title-row">
+            <h3>16' Ritchey-Chrétien Telescope Refurbishment</h3>
+            <span class="project-status">In Progress</span>
+          </div>
+          <p>
+            I am working with the UBC Astronomy Club to refurbish a 16-foot Ritchey-Chrétien telescope. The telescope is in the process of being reassembled; collimation will take place over the next few months, after which the telescope will be placed in a new dome on top of the Hebb building at UBC.
+          </p>
+          <div class="project-footer">
+            <!--<a class="project-link" href="project-ritchey-chretien-telescope.html">More Info &rarr;</a>-->
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card-content">
+          <div class="project-meta">
+            <span>UBC ORBIT</span>
+            <span><em>Sept. 2024 - Present</em></span>
+          </div>
+          <div class="project-title-row">
+            <h3>RF Component Verification</h3>
+            <span class="project-status">In Progress</span>
+          </div>
+          <p>
+            I verified the performance of RF traces, switches, LPFs, and PAs using VNAs and spectrum analyzers to ensure they work both independently and integrated together.
+          </p>
+          <div class="project-footer">
+            <!--<a class="project-link" href="project-rf-component-verification.html">More Info &rarr;</a>-->
+          </div>
+        </div>
+      </article>
+
       <article class="project-card project-card--image-right">
         <div class="project-card-content">
           <div class="project-meta">
             <span>UBC ENPH Robot Summer: Mars Habitat Robots</span>
-            <span><em>May 2026 - August 2026</em></span>
+            <span><em>May 2026 - Aug. 2026</em></span>
           </div>
-          <div class="project-title-row">
-            <h3>Step By Step</h3>
-            <span class="project-status">In Progress</span>
-          </div>
+          <h3>Step By Step</h3>
           <p>
             As part of UBC Engineering Physics Robot Summer, I worked on a robot, 'Step By Step' for a Mars-themed challenge. The project brought together custom circuit boards, power systems, embedded software, sensors, and motor control to support tasks such as navigation, object search, and precise object placement.
           </p>
           <div class="project-footer">
-            <a class="project-link" href="project-robot-summer.html">More Info</a>
+            <a class="project-link" href="project-robot-summer.html">More Info &rarr;</a>
           </div>
         </div>
-        <div class="project-gallery">
-          <div class="placeholder-image">Project Image</div>
+        <div class="project-gallery project-gallery--thumbnail">
+          <img src="assets/Robot%20Summer/IMG_2980.jpg" alt="Step By Step robot" loading="lazy">
         </div>
       </article>
 
       <article class="project-card project-card--image-left">
         <div class="project-card-content">
           <div class="project-meta">
-            <span>Lorem Ipsum</span>
-            <span><em>2024</em></span>
+            <span>UBC ORBIT</span>
+            <span><em>Jun. 2026</em></span>
           </div>
-          <h3>Consectetur Adipiscing</h3>
+          <h3>Environmental Test Campaign</h3>
+          <p>
+            I worked with a team of eight ALEASAT members to conduct an environmental test campaign at the European Space Agency's European Space Security and Education Centre (ESEC) in Belgium. 
+            We tested modules of our satellite, performing thermal vacuum, vibration, and functional testing to identify failures that may arise due to launch, thermal cycling, or vacuum conditions.
+          </p>
+          <div class="project-footer">
+            <a class="project-link" href="project-environmental-test-campaign.html">More Info &rarr;</a>
+          </div>
+        </div>
+        <div class="project-gallery project-gallery--thumbnail">
+          <img src="assets/ETC/IMG_4412.jpg" alt="Environmental test campaign at ESEC" loading="lazy">
+        </div>
+      </article>
+
+      <article class="project-card project-card--image-right">
+        <div class="project-card-content">
+          <div class="project-meta">
+            <span>UBC ORBIT</span>
+            <span><em>Aug. 2025 - Apr. 2026</em></span>
+          </div>
+          <h3>Antenna Deployer Board</h3>
+          <p>
+            I worked with another member of the COMMS team to revise the Antenna Deployer Board, the PCB responsible for ensuring antenna deployment occurs at the right time. 
+            The board communicates deployment status to the on-board computer, allows the timer to be bypassed in the case that the timer fails or the burn does not turn on for long enough, and deactivates the timer circuit upon burn mechanism completion, all with a perfect success rate through thermal, vacuum, and post-vibration testing.
+          </p>
+          <div class="project-footer">
+            <a class="project-link" href="project-antenna-deployer-board.html">More Info &rarr;</a>
+          </div>
+        </div>
+        <div class="project-gallery project-gallery--thumbnail">
+          <img src="assets\ADB\IMG_3560.jpg" alt="Antenna Deployer Board Rev 5" loading="lazy">
+        </div>
+      </article>
+<!--
+      <article class="project-card">
+        <div class="project-card-content">
+          <div class="project-meta">
+            <span>CPEN 312</span>
+            <span><em>Mar. 2026</em></span>
+          </div>
+          <h3>DE10 Lite Alarm Clock</h3>
           <p>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.
             Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.
             Fusce nec tellus sed augue semper porta.
           </p>
           <div class="project-footer">
-            <a class="project-link" href="project-smart-plant-monitor.html">Lorem ipsum</a>
+            <a class="project-link" href="project-de10-lite-alarm-clock.html">More Info &rarr;</a>
           </div>
-        </div>
-        <div class="project-gallery">
-          <div class="placeholder-image">Project Image</div>
         </div>
       </article>
 
       <article class="project-card">
-        <div class="project-meta">
-          <span>Lorem Ipsum</span>
-          <span><em>2024</em></span>
-        </div>
-        <h3>Vivamus Sagittis</h3>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur sodales ligula in libero. Sed dignissim lacinia nunc.
-          Curabitur tortor. Pellentesque nibh. Aenean quam. In scelerisque sem at dolor. Maecenas mattis.
-          Sed convallis tristique sem.
-        </p>
-        <div class="project-footer">
-          <a class="project-link" href="project-audio-reactive-visualizer.html">Lorem ipsum</a>
+        <div class="project-card-content">
+          <div class="project-meta">
+            <span>ENPH 259</span>
+            <span><em>Sept. 2025 - Dec. 2025</em></span>
+          </div>
+          <h3>Breadboard Servo Controller</h3>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.
+            Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.
+            Fusce nec tellus sed augue semper porta.
+          </p>
+          <div class="project-footer">
+            <a class="project-link" href="project-breadboard-servo-controller.html">More Info &rarr;</a>
+          </div>
         </div>
       </article>
-    </section>
 
-    <section id="music">
+      <article class="project-card">
+        <div class="project-card-content">
+          <div class="project-meta">
+            <span>CPEN 221</span>
+            <span><em>Oct. 2025</em></span>
+          </div>
+          <h3>Image Processor</h3>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.
+            Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.
+            Fusce nec tellus sed augue semper porta.
+          </p>
+          <div class="project-footer">
+            <a class="project-link" href="project-image-processor.html">More Info &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card-content">
+          <div class="project-meta">
+            <span>APSC 101</span>
+            <span><em>Mar. 2025</em></span>
+          </div>
+          <h3>Autonomous Claw</h3>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.
+            Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.
+            Fusce nec tellus sed augue semper porta.
+          </p>
+          <div class="project-footer">
+            <a class="project-link" href="project-autonomous-claw.html">More Info &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card-content">
+          <div class="project-meta">
+            <span>UBC Physics Olympics</span>
+            <span><em>Mar. 2023</em></span>
+          </div>
+          <h3>Flywheel Cooling Device</h3>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.
+            Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.
+            Fusce nec tellus sed augue semper porta.
+          </p>
+          <div class="project-footer">
+            <a class="project-link" href="project-flywheel-cooling-device.html">More Info &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card-content">
+          <div class="project-meta">
+            <span>UBC Physics Olympics</span>
+            <span><em>Mar. 2022</em></span>
+          </div>
+          <h3>Cardboard Boat</h3>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.
+            Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.
+            Fusce nec tellus sed augue semper porta.
+          </p>
+          <div class="project-footer">
+            <a class="project-link" href="project-cardboard-boat.html">More Info &rarr;</a>
+          </div>
+        </div>
+      </article>
+-->
+    </section>
+<!--    <section id="music">
       <div class="section-heading">
         <h2>Lorem Ipsum</h2>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -124,7 +310,7 @@
         <li><span>03</span> Amet Consectetur</li>
         <li><span>04</span> Adipiscing Elit</li>
       </ul>
-    </section>
+    </section>-->
   </main>
   <script src="image-lightbox.js"></script>
 </body>
